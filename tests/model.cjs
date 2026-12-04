@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),m=require('../engine'),s=require('../data');
+test('reference economics',()=>{const r=m.cost(s);assert.deepEqual([r.a.base,r.b.base,r.delta,r.annual],[103,75,28,280000]);assert.equal(r.percent.toFixed(1),'27.2');assert.equal(r.b.profit,70);assert.equal(r.payback,715);assert.equal(r.breakEven,286)});
+test('zero and adverse savings',()=>{for(const bship of [58,65]){const r=m.cost({...s,bship});assert.ok(r.delta<=0);assert.equal(r.payback,null)}});
+test('volumetric, actual, minimum and rounding',()=>{assert.equal(m.freight(s,'o').dim,4.8);assert.equal(m.freight({...s,weight:5.1},'o').bill,5.5);assert.equal(m.freight({...s,min:6.1},'o').bill,6.5)});
+test('reverse constraints',()=>{const r=m.reverse(s);assert.ok(r.feasible&&r.gap>=0);assert.ok(r.cap*s.rate+s.fixed<=r.budget);assert.ok((r.cap+s.step)*s.rate+s.fixed>r.budget);assert.equal(m.reverse({...s,weight:20}).height,null);assert.equal(m.reverse({...s,min:20}).feasible,false)});
+test('reject invalid input',()=>{for(const v of ['',null,-1,Infinity,'abc'])assert.throws(()=>m.num(v));assert.throws(()=>m.freight({...s,div:0},'o'));assert.throws(()=>m.cost({...s,units:.5}));assert.throws(()=>m.reverse({...s,target:101}))});
+test('environmental evidence',()=>{assert.equal(m.impact(s).emissions,null);assert.ok(Math.abs(m.impact({...s,ma:300,mb:200,mode:'road',km:1000,factor:.1}).emissions-100)<1e-8)});

@@ -1,0 +1,3 @@
+const Brand={name:'GreenLoop AI',founder:'Clara',portfolio:'https://clarafdu.github.io/clara-career-portfolio/',contact:''};
+const DefaultCase={price:180,units:10000,invest:20000,amake:30,apack:8,aship:65,bmake:40,bpack:5,bship:30,fee:18,ads:10,tax:3,loss:4,pl:38,pw:28,ph:18,ol:40,ow:30,oh:20,ql:40,qw:30,qh:10,weight:2,div:5000,rate:12,min:.5,step:.5,fixed:2,qty:10000,target:30,market:'',ma:'',mb:'',km:'',factor:'',mode:'',ra:'',rb:''};
+if(typeof module!=='undefined')module.exports=DefaultCase;
